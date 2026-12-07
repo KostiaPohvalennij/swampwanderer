@@ -1,7 +1,7 @@
 ---
 trigger: glob
 description: Enforces optional Epic Fight 21.17.3.1 compatibility and non-interference with third-party weapon animations.
-globs: "**/*Compat*.java, **/SwampWandererMod.java, **/capabilities/**/*.json, **/animmodels/**/*.json, **/item_skins/**/*.json"
+globs: "**/*Compat*.java, **/*CurioRenderer*.java, **/SwampWandererMod.java, **/capabilities/**/*.json, **/animmodels/**/*.json, **/item_skins/**/*.json"
 ---
 
 # Epic Fight & Weapons of Miracles Compatibility

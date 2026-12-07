@@ -149,9 +149,9 @@ implements GeoItem {
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add((Component)Component.literal((String)"Dual-Wielded (Requires Both Hands)").withStyle(ChatFormatting.DARK_RED));
-        tooltip.add((Component)Component.literal((String)"\u2022 10% Armor Shred & Penetration").withStyle(ChatFormatting.GOLD));
-        tooltip.add((Component)Component.literal((String)"\u2022 5-Hit Combo: +15% dmg/stack (up to +75%)").withStyle(ChatFormatting.LIGHT_PURPLE));
+        tooltip.add(Component.translatable("tooltip.swampwanderer.twin_bog_iron_fangs.dual_wield").withStyle(ChatFormatting.DARK_RED));
+        tooltip.add(Component.translatable("tooltip.swampwanderer.twin_bog_iron_fangs.armor_shred").withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.swampwanderer.twin_bog_iron_fangs.combo").withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

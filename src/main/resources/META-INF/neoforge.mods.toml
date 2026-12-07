@@ -13,7 +13,7 @@ Adds the Forgotten Swamp Wanderer boss and the Twin Rusted Bog-Iron Fangs dual-w
 [[dependencies.swampwanderer]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1,)"
+    versionRange="[21.1.268,)"
     ordering="NONE"
     side="BOTH"
 
@@ -27,14 +27,14 @@ Adds the Forgotten Swamp Wanderer boss and the Twin Rusted Bog-Iron Fangs dual-w
 [[dependencies.swampwanderer]]
     modId="geckolib"
     type="required"
-    versionRange="[4.7,)"
+    versionRange="[4.9,5)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.swampwanderer]]
     modId="epicfight"
     type="optional"
-    versionRange="[21.0,)"
+    versionRange="[21.17,22)"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.swampwanderer]]

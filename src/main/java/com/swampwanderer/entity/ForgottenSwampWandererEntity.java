@@ -235,6 +235,16 @@ public class ForgottenSwampWandererEntity extends Monster implements GeoEntity {
     }
 
     @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
+    @Override
+    public boolean requiresCustomPersistence() {
+        return true;
+    }
+
+    @Override
     public boolean canBeAffected(MobEffectInstance effectInstance) {
         if (effectInstance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) {
             return false;

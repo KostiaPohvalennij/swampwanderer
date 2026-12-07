@@ -1,5 +1,11 @@
 {
   "entity.swampwanderer.forgotten_swamp_wanderer": "Forgotten Swamp Wanderer",
+  "entity.swampwanderer.explosive_bud": "Explosive Lotus Bud",
+  "entity.swampwanderer.toxic_glob": "Toxic Glob",
+  "entity.swampwanderer.petal_projectile": "Petal Projectile",
+  "entity.swampwanderer.root_lash": "Root Lash",
+  "entity.swampwanderer.sinking_mire_zone": "Sinking Mire Zone",
+  "effect.swampwanderer.root_stun": "Root Snare",
   "item.swampwanderer.twin_bog_iron_fangs": "Twin Rusted Bog-Iron Fangs",
   "item.swampwanderer.twin_bog_iron_fangs_offhand": "Twin Rusted Bog-Iron Fangs",
   "item.swampwanderer.forgotten_crown_mask": "Mask of the Forgotten Swamp Crown",
@@ -8,5 +14,16 @@
   "tooltip.swampwanderer.forgotten_crown_mask.lore": "Woven from ancient mire roots and weeping blossoms.",
   "tooltip.swampwanderer.forgotten_crown_mask.poison_bonus": "+10% Damage against Poisoned targets",
   "tooltip.swampwanderer.forgotten_crown_mask.attack_speed": "+5% Attack Speed",
-  "tooltip.swampwanderer.forgotten_crown_mask.movement_speed": "+5% Movement Speed"
+  "tooltip.swampwanderer.forgotten_crown_mask.movement_speed": "+5% Movement Speed",
+  "tooltip.swampwanderer.twin_bog_iron_fangs.dual_wield": "Dual-Wielded (Requires Both Hands)",
+  "tooltip.swampwanderer.twin_bog_iron_fangs.armor_shred": "• 10% Armor Shred & Penetration",
+  "tooltip.swampwanderer.twin_bog_iron_fangs.combo": "• 5-Hit Combo: +15% dmg/stack (up to +75%)",
+  "message.swampwanderer.twin_fangs.two_handed": "Twin Rusted Bog-Iron Fangs require both hands!",
+  "message.swampwanderer.twin_fangs.combo": "Combo x%s (+%s%%)",
+  "message.swampwanderer.twin_fangs.combo_max": "MAX COMBO x%s (+%s%%)",
+  "command.swampwanderer.bossarena.generated": "Generated 64-block Swamp Boss Arena centered at (%s, %s, %s)!",
+  "command.swampwanderer.bossarena.spawned": "Spawned Forgotten Swamp Wanderer (600 HP) at arena center!",
+  "command.swampwanderer.bossarena.cleared": "Cleared %s arena entities.",
+  "command.swampwanderer.bossarena.player_only": "Must be executed by a player.",
+  "command.swampwanderer.bossarena.kit_given": "Equipped Boss Test Combat Kit and set weather to clear day."
 }

@@ -53,6 +53,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -78,6 +79,27 @@ public class WeaponEvents {
         return player.getMainHandItem().getItem() instanceof TwinBogIronFangsItem;
     }
 
+    private static void sanitizeOffhandCopies(Player player, boolean allowOffhandSlot) {
+        if (!allowOffhandSlot && player.getOffhandItem().getItem() instanceof TwinBogIronFangsOffhandItem) {
+            player.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        }
+        for (int i = 0; i < player.getInventory().items.size(); ++i) {
+            if (player.getInventory().items.get(i).getItem() instanceof TwinBogIronFangsOffhandItem) {
+                player.getInventory().items.set(i, ItemStack.EMPTY);
+            }
+        }
+        if (player.containerMenu != null) {
+            if (player.containerMenu.getCarried().getItem() instanceof TwinBogIronFangsOffhandItem) {
+                player.containerMenu.setCarried(ItemStack.EMPTY);
+            }
+            for (Slot slot : player.containerMenu.slots) {
+                if (slot.container != player.getInventory() && slot.getItem().getItem() instanceof TwinBogIronFangsOffhandItem) {
+                    slot.set(ItemStack.EMPTY);
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         CompoundTag data;
@@ -95,25 +117,13 @@ public class WeaponEvents {
                     if (!player.getInventory().add(copy)) {
                         player.drop(copy, false);
                     }
-                    player.displayClientMessage((Component)Component.literal((String)"Twin Rusted Bog-Iron Fangs require both hands!").withStyle(ChatFormatting.RED), true);
+                    player.displayClientMessage(Component.translatable("message.swampwanderer.twin_fangs.two_handed").withStyle(ChatFormatting.RED), true);
                 }
                 player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack((ItemLike)SwampWandererMod.TWIN_BOG_IRON_FANGS_OFFHAND.get()));
             }
-            for (int i = 0; i < player.getInventory().items.size(); ++i) {
-                if (!(((ItemStack)player.getInventory().items.get(i)).getItem() instanceof TwinBogIronFangsOffhandItem)) continue;
-                player.getInventory().items.set(i, ItemStack.EMPTY);
-            }
+            WeaponEvents.sanitizeOffhandCopies(player, true);
         } else {
-            if (player.getOffhandItem().getItem() instanceof TwinBogIronFangsOffhandItem) {
-                player.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
-            }
-            for (int i = 0; i < player.getInventory().items.size(); ++i) {
-                if (!(((ItemStack)player.getInventory().items.get(i)).getItem() instanceof TwinBogIronFangsOffhandItem)) continue;
-                player.getInventory().items.set(i, ItemStack.EMPTY);
-            }
-            if (player.containerMenu != null && player.containerMenu.getCarried().getItem() instanceof TwinBogIronFangsOffhandItem) {
-                player.containerMenu.setCarried(ItemStack.EMPTY);
-            }
+            WeaponEvents.sanitizeOffhandCopies(player, false);
         }
         if ((stacks = (data = player.getPersistentData()).getInt(TAG_COMBO_STACKS)) > 0) {
             long lastHit = data.getLong(TAG_LAST_HIT);
@@ -197,6 +207,9 @@ public class WeaponEvents {
         if (event.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) {
             return;
         }
+        if (!event.getSource().isDirect() || event.getSource().getDirectEntity() != player) {
+            return;
+        }
         LivingEntity target = event.getEntity();
         long now = player.level().getGameTime();
         CompoundTag data = player.getPersistentData();
@@ -219,8 +232,14 @@ public class WeaponEvents {
             }
         }
         int pct = Math.round(stacks * SwampBalance.COMBO_BONUS_PER_STACK * 100.0f);
-        String msg = stacks >= SwampBalance.MAX_COMBO_STACKS ? "MAX COMBO x" + SwampBalance.MAX_COMBO_STACKS + " (+" + pct + "%)" : "Combo x" + stacks + " (+" + pct + "%)";
-        player.displayClientMessage((Component)Component.literal((String)msg).withStyle(stacks >= SwampBalance.MAX_COMBO_STACKS ? ChatFormatting.GOLD : ChatFormatting.LIGHT_PURPLE), true);
+        String key = stacks >= SwampBalance.MAX_COMBO_STACKS
+            ? "message.swampwanderer.twin_fangs.combo_max"
+            : "message.swampwanderer.twin_fangs.combo";
+        player.displayClientMessage(
+            Component.translatable(key, stacks, pct)
+                .withStyle(stacks >= SwampBalance.MAX_COMBO_STACKS ? ChatFormatting.GOLD : ChatFormatting.LIGHT_PURPLE),
+            true
+        );
     }
 }
 

@@ -1,5 +1,11 @@
 {
   "entity.swampwanderer.forgotten_swamp_wanderer": "Забутий Болотний Мандрівник",
+  "entity.swampwanderer.explosive_bud": "Вибуховий Пуп'янок Лотоса",
+  "entity.swampwanderer.toxic_glob": "Токсичний Згусток",
+  "entity.swampwanderer.petal_projectile": "Снаряд Пелюстки",
+  "entity.swampwanderer.root_lash": "Батіг Коріння",
+  "entity.swampwanderer.sinking_mire_zone": "Зона Трясовини",
+  "effect.swampwanderer.root_stun": "Сковування Корінням",
   "item.swampwanderer.twin_bog_iron_fangs": "Парні Іржаві Болотні Ікла",
   "item.swampwanderer.twin_bog_iron_fangs_offhand": "Парні Іржаві Болотні Ікла",
   "item.swampwanderer.forgotten_crown_mask": "Маска Забутого Вінця Болота",
@@ -8,5 +14,16 @@
   "tooltip.swampwanderer.forgotten_crown_mask.lore": "Сплетена з давнього болотняного коріння та плакучого цвіту.",
   "tooltip.swampwanderer.forgotten_crown_mask.poison_bonus": "+10% шкоди по отруєних цілях",
   "tooltip.swampwanderer.forgotten_crown_mask.attack_speed": "+5% швидкості атаки",
-  "tooltip.swampwanderer.forgotten_crown_mask.movement_speed": "+5% швидкості руху"
+  "tooltip.swampwanderer.forgotten_crown_mask.movement_speed": "+5% швидкості руху",
+  "tooltip.swampwanderer.twin_bog_iron_fangs.dual_wield": "Парна зброя (потрібні обидві руки)",
+  "tooltip.swampwanderer.twin_bog_iron_fangs.armor_shred": "• 10% руйнування та пробиття броні",
+  "tooltip.swampwanderer.twin_bog_iron_fangs.combo": "• Комбо 5 ударів: +15% шкоди/стек (до +75%)",
+  "message.swampwanderer.twin_fangs.two_handed": "Парні Іржаві Болотні Ікла потребують обох рук!",
+  "message.swampwanderer.twin_fangs.combo": "Комбо x%s (+%s%%)",
+  "message.swampwanderer.twin_fangs.combo_max": "МАКС. КОМБО x%s (+%s%%)",
+  "command.swampwanderer.bossarena.generated": "Згенеровано Болотну Арену Боса (64 блоки) з центром у (%s, %s, %s)!",
+  "command.swampwanderer.bossarena.spawned": "Призвано Забутого Болотного Мандрівника (600 HP) у центрі арени!",
+  "command.swampwanderer.bossarena.cleared": "Очищено %s сутностей арени.",
+  "command.swampwanderer.bossarena.player_only": "Команда має виконуватись гравцем.",
+  "command.swampwanderer.bossarena.kit_given": "Видано тестовий бойовий набір та встановлено ясну денну погоду."
 }

@@ -190,7 +190,7 @@ public class BossArenaCommand {
             }
         }
         BossArenaCommand.buildControlStation(level, cx, floorY, cz + 56);
-        source.sendSuccess(() -> Component.literal((String)("Generated 64-block Swamp Boss Arena centered at (" + cx + ", " + floorY + ", " + cz + ")!")).withStyle(ChatFormatting.GREEN), true);
+        source.sendSuccess(() -> Component.translatable("command.swampwanderer.bossarena.generated", cx, floorY, cz).withStyle(ChatFormatting.GREEN), true);
         return 1;
     }
 
@@ -246,8 +246,9 @@ public class BossArenaCommand {
         }
         boss.moveTo((double)c.getX() + 0.5, (double)c.getY() + 1.0, (double)c.getZ() + 0.5, 0.0f, 0.0f);
         boss.setHealth(boss.getMaxHealth());
+        boss.setPersistenceRequired();
         level.addFreshEntity((Entity)boss);
-        source.sendSuccess(() -> Component.literal((String)"Spawned Forgotten Swamp Wanderer (600 HP) at arena center!").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        source.sendSuccess(() -> Component.translatable("command.swampwanderer.bossarena.spawned").withStyle(ChatFormatting.LIGHT_PURPLE), true);
         return 1;
     }
 
@@ -259,14 +260,14 @@ public class BossArenaCommand {
         for (Entity e2 : toRemove) {
             e2.discard();
         }
-        source.sendSuccess(() -> Component.literal((String)("Cleared " + toRemove.size() + " arena entities.")).withStyle(ChatFormatting.YELLOW), true);
+        source.sendSuccess(() -> Component.translatable("command.swampwanderer.bossarena.cleared", toRemove.size()).withStyle(ChatFormatting.YELLOW), true);
         return toRemove.size();
     }
 
     private static int giveKit(CommandSourceStack source) {
         Entity entity = source.getEntity();
         if (!(entity instanceof ServerPlayer)) {
-            source.sendFailure((Component)Component.literal((String)"Must be executed by a player."));
+            source.sendFailure(Component.translatable("command.swampwanderer.bossarena.player_only"));
             return 0;
         }
         ServerPlayer player = (ServerPlayer)entity;
@@ -291,7 +292,7 @@ public class BossArenaCommand {
         player.getInventory().add(new ItemStack((ItemLike)Items.SHIELD));
         player.getInventory().add(new ItemStack((ItemLike)Items.GOLDEN_APPLE, 16));
         player.getInventory().add(new ItemStack((ItemLike)Items.ARROW, 64));
-        source.sendSuccess(() -> Component.literal((String)"Equipped Boss Test Combat Kit and set weather to clear day.").withStyle(ChatFormatting.AQUA), true);
+        source.sendSuccess(() -> Component.translatable("command.swampwanderer.bossarena.kit_given").withStyle(ChatFormatting.AQUA), true);
         return 1;
     }
 

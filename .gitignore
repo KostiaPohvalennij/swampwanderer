@@ -1,6 +1,8 @@
-build/
+﻿build/
 archive/
 *.tmp
 *.class
+*.bak
 *.bak_*
+*.jar
 __pycache__/
