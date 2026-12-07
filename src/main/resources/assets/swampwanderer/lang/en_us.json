@@ -1,0 +1,12 @@
+{
+  "entity.swampwanderer.forgotten_swamp_wanderer": "Forgotten Swamp Wanderer",
+  "item.swampwanderer.twin_bog_iron_fangs": "Twin Rusted Bog-Iron Fangs",
+  "item.swampwanderer.twin_bog_iron_fangs_offhand": "Twin Rusted Bog-Iron Fangs",
+  "item.swampwanderer.forgotten_crown_mask": "Mask of the Forgotten Swamp Crown",
+  "item.swampwanderer.forgotten_swamp_wanderer_spawn_egg": "Forgotten Swamp Wanderer Spawn Egg",
+  "itemGroup.swampwanderer": "Forgotten Swamp Wanderer",
+  "tooltip.swampwanderer.forgotten_crown_mask.lore": "Woven from ancient mire roots and weeping blossoms.",
+  "tooltip.swampwanderer.forgotten_crown_mask.poison_bonus": "+10% Damage against Poisoned targets",
+  "tooltip.swampwanderer.forgotten_crown_mask.attack_speed": "+5% Attack Speed",
+  "tooltip.swampwanderer.forgotten_crown_mask.movement_speed": "+5% Movement Speed"
+}

@@ -1,0 +1,45 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="swampwanderer"
+version="1.0.0"
+displayName="Forgotten Swamp Wanderer"
+description='''
+Adds the Forgotten Swamp Wanderer boss and the Twin Rusted Bog-Iron Fangs dual-wielded weapon.
+'''
+
+[[dependencies.swampwanderer]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.swampwanderer]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.swampwanderer]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.7,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.swampwanderer]]
+    modId="epicfight"
+    type="optional"
+    versionRange="[21.0,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.swampwanderer]]
+    modId="curios"
+    type="required"
+    versionRange="[9.0,)"
+    ordering="AFTER"
+    side="BOTH"

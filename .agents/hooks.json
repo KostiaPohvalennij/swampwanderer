@@ -1,0 +1,16 @@
+{
+  "json-asset-validator": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/validate_json_hook.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

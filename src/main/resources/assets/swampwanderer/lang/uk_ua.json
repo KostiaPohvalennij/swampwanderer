@@ -1,0 +1,12 @@
+{
+  "entity.swampwanderer.forgotten_swamp_wanderer": "Забутий Болотний Мандрівник",
+  "item.swampwanderer.twin_bog_iron_fangs": "Парні Іржаві Болотні Ікла",
+  "item.swampwanderer.twin_bog_iron_fangs_offhand": "Парні Іржаві Болотні Ікла",
+  "item.swampwanderer.forgotten_crown_mask": "Маска Забутого Вінця Болота",
+  "item.swampwanderer.forgotten_swamp_wanderer_spawn_egg": "Яйце призову Забутого Болотного Мандрівника",
+  "itemGroup.swampwanderer": "Забутий Болотний Мандрівник",
+  "tooltip.swampwanderer.forgotten_crown_mask.lore": "Сплетена з давнього болотняного коріння та плакучого цвіту.",
+  "tooltip.swampwanderer.forgotten_crown_mask.poison_bonus": "+10% шкоди по отруєних цілях",
+  "tooltip.swampwanderer.forgotten_crown_mask.attack_speed": "+5% швидкості атаки",
+  "tooltip.swampwanderer.forgotten_crown_mask.movement_speed": "+5% швидкості руху"
+}

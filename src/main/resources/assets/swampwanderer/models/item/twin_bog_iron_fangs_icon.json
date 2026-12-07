@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "swampwanderer:item/twin_bog_iron_fangs_icon"
+  }
+}

@@ -1,0 +1,6 @@
+build/
+archive/
+*.tmp
+*.class
+*.bak_*
+__pycache__/
