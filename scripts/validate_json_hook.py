@@ -73,6 +73,10 @@ def main():
         allow()
         return
 
+    if text.startswith("\ufeff"):
+        deny(f"UTF-8 BOM (EF BB BF) is forbidden in JSON file {path}; save as UTF-8 without BOM.")
+        return
+
     try:
         json.loads(text)
         allow()

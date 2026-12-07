@@ -84,6 +84,11 @@ def verify_jar_stream(source_label: str, raw_bytes: bytes) -> str:
             check(jp in names, f"MISSING json in {source_label}: {jp}")
             json.loads(z.read(jp).decode("utf-8"))
 
+        for n in names:
+            if n.endswith(".json"):
+                raw_json = z.read(n)
+                check(not raw_json.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM found in JAR JSON entry {source_label}!{n}")
+
         anim_jar = z.read("assets/swampwanderer/animations/entity/forgotten_swamp_wanderer.animation.json")
         with open(ANIM_DISK, "rb") as af:
             check(anim_jar == af.read(), f"Boss animation drifted in {source_label}!")
@@ -105,6 +110,13 @@ def main():
     parser.add_argument("--jar-only", action="store_true", help="Verify only the root JAR before deployment")
     parser.add_argument("--check-zip", action="store_true", help="Also verify the JAR embedded in modpack_zip")
     args = parser.parse_args()
+
+    hooks_cfg = os.path.join(ROOT, ".agents", "hooks.json")
+    if os.path.isfile(hooks_cfg):
+        with open(hooks_cfg, "rb") as hf:
+            raw_hooks = hf.read()
+        check(not raw_hooks.startswith(b"\xef\xbb\xbf"), "UTF-8 BOM found in .agents/hooks.json!")
+        json.loads(raw_hooks.decode("utf-8"))
 
     root_sha = verify_jar(JAR_PATH)
     if args.jar_only:
