@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import io
 import json
 import os
 import struct
@@ -20,9 +21,8 @@ def check(cond: bool, msg: str):
         raise RuntimeError(msg)
 
 
-def verify_jar(path: str) -> str:
-    check(os.path.isfile(path), f"Missing JAR: {path}")
-    with zipfile.ZipFile(path, "r") as z:
+def verify_jar_stream(source_label: str, raw_bytes: bytes) -> str:
+    with zipfile.ZipFile(io.BytesIO(raw_bytes), "r") as z:
         names = set(z.namelist())
         for c in (
             "com/swampwanderer/SwampWandererMod.class",
@@ -31,14 +31,14 @@ def verify_jar(path: str) -> str:
             "com/swampwanderer/compat/EpicFightClientCompat.class",
             "com/swampwanderer/client/ForgottenCrownMaskCurioRenderer.class",
         ):
-            check(c in names, f"MISSING class in {path}: {c}")
+            check(c in names, f"MISSING class in {source_label}: {c}")
 
         for p in (
             "assets/swampwanderer/textures/entity/forgotten_swamp_wanderer.png",
             "assets/swampwanderer/textures/item/forgotten_crown_mask.png",
             "assets/swampwanderer/textures/item/twin_bog_iron_fangs.png",
         ):
-            check(p in names, f"MISSING texture in {path}: {p}")
+            check(p in names, f"MISSING texture in {source_label}: {p}")
             sz = png_size(z.read(p))
             check(sz == (128, 128), f"{p} size is {sz}, expected (128, 128)")
 
@@ -48,7 +48,7 @@ def verify_jar(path: str) -> str:
             "assets/swampwanderer/geo/item/twin_bog_iron_fangs.geo.json",
             "assets/swampwanderer/geo/item/twin_bog_iron_fangs_offhand.geo.json",
         ):
-            check(gp in names, f"MISSING geo in {path}: {gp}")
+            check(gp in names, f"MISSING geo in {source_label}: {gp}")
             g = json.loads(z.read(gp).decode("utf-8"))["minecraft:geometry"][0]
             tw, th = g["description"]["texture_width"], g["description"]["texture_height"]
             check((tw, th) == (128, 128), f"{gp} tex {tw}x{th}, expected 128x128")
@@ -81,23 +81,29 @@ def verify_jar(path: str) -> str:
             "data/swampwanderer/capabilities/weapons/twin_bog_iron_fangs.json",
             "data/swampwanderer/capabilities/weapons/twin_bog_iron_fangs_offhand.json",
         ):
-            check(jp in names, f"MISSING json in {path}: {jp}")
+            check(jp in names, f"MISSING json in {source_label}: {jp}")
             json.loads(z.read(jp).decode("utf-8"))
 
         anim_jar = z.read("assets/swampwanderer/animations/entity/forgotten_swamp_wanderer.animation.json")
         with open(ANIM_DISK, "rb") as af:
-            check(anim_jar == af.read(), f"Boss animation drifted in {path}!")
+            check(anim_jar == af.read(), f"Boss animation drifted in {source_label}!")
 
         class_cnt = sum(1 for n in names if n.startswith("com/swampwanderer/") and n.endswith(".class"))
-        with open(path, "rb") as jf:
-            sha = hashlib.sha256(jf.read()).hexdigest()
-        print(f"OK JAR {path} -> sha256={sha[:12]}, classes={class_cnt}, entries={len(names)}")
+        sha = hashlib.sha256(raw_bytes).hexdigest()
+        print(f"OK JAR {source_label} -> sha256={sha[:12]}, classes={class_cnt}, entries={len(names)}")
         return sha
+
+
+def verify_jar(path: str) -> str:
+    check(os.path.isfile(path), f"Missing JAR: {path}")
+    with open(path, "rb") as jf:
+        return verify_jar_stream(path, jf.read())
 
 
 def main():
     parser = argparse.ArgumentParser(description="Verify Swamp Wanderer JAR integrity")
     parser.add_argument("--jar-only", action="store_true", help="Verify only the root JAR before deployment")
+    parser.add_argument("--check-zip", action="store_true", help="Also verify the JAR embedded in modpack_zip")
     args = parser.parse_args()
 
     root_sha = verify_jar(JAR_PATH)
@@ -108,6 +114,15 @@ def main():
         if os.path.exists(dst):
             dst_sha = verify_jar(dst)
             check(dst_sha == root_sha, f"SHA-256 mismatch for {dst}: {dst_sha} != {root_sha}")
+
+    zip_path = CFG.get("modpack_zip")
+    zip_entry = CFG.get("modpack_zip_entry")
+    if args.check_zip and zip_path and os.path.exists(zip_path):
+        with zipfile.ZipFile(zip_path, "r") as z:
+            check(zip_entry in z.namelist(), f"Missing {zip_entry} inside {zip_path}")
+            zip_jar_bytes = z.read(zip_entry)
+        zip_sha = verify_jar_stream(f"{zip_path}!{zip_entry}", zip_jar_bytes)
+        check(zip_sha == root_sha, f"SHA-256 mismatch inside {zip_path}: {zip_sha} != {root_sha}")
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ def main():
     if args.skip_zip:
         deploy_args.append("--skip-zip")
     run_step("package_refactor.py", deploy_args)
-    run_step("verify_128_jar.py")
+    run_step("verify_128_jar.py", [] if args.skip_zip else ["--check-zip"])
 
 
 if __name__ == "__main__":

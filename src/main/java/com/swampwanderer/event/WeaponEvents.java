@@ -46,6 +46,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -204,7 +205,9 @@ public class WeaponEvents {
         if (!WeaponEvents.holdingFangs(player)) {
             return;
         }
-        if (event.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) {
+        if (event.getSource().is(DamageTypeTags.BYPASSES_ARMOR)
+            || event.getSource().is(DamageTypeTags.IS_EXPLOSION)
+            || event.getSource().is(DamageTypes.THORNS)) {
             return;
         }
         if (!event.getSource().isDirect() || event.getSource().getDirectEntity() != player) {
